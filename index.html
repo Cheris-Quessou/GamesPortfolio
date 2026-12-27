@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cheris Quessou | Game Developer Portfolio</title>
+    <title>Cheris Quessou — Game Developer Portfolio</title>
     <style>
+        /* =========================================
+           VARIABLES & RESET (Dark Burnt Orange Theme)
+        ========================================= */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
         :root {
-            --bg-color: #0b0c0e;
-            --card-bg: #12141a;
-            --card-border: #1e222d;
-            --card-hover-border: #c84b13;
-            --accent-orange: #c84b13;
-            --accent-orange-glow: rgba(200, 75, 19, 0.25);
-            --accent-orange-light: #e06024;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-glow: rgba(200, 75, 19, 0.12);
+            --bg-color: #0b0b0e;
+            --surface-bg: #131318;
+            --surface-hover: #1b1b22;
+            --text-light: #f5f5f7;
+            --text-muted: #9ca3af;
+            --accent: #c84b13;         /* Dark Burnt Orange / Terracotta */
+            --accent-hover: #e05a1f;
+            --accent-soft: rgba(200, 75, 19, 0.14);
+            --accent-border: rgba(200, 75, 19, 0.4);
+            --border-subtle: #25252e;
             --transition-speed: 0.35s;
         }
 
@@ -28,11 +31,11 @@
         }
 
         html, body {
-            width: 100%;
             height: 100%;
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-main);
+            color: var(--text-light);
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
@@ -44,314 +47,112 @@
             background: var(--bg-color);
         }
         ::-webkit-scrollbar-thumb {
-            background: #252834;
+            background: #2e2e38;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3b3f52;
+            background: var(--accent);
         }
 
-        .app-container {
-            width: 100%;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding: 1.5rem 2rem;
-            max-width: 1600px;
-            margin: 0 auto;
-            position: relative;
-        }
-
+        /* =========================================
+           VIEW SYSTEM
+        ========================================= */
         .view {
             display: none;
             width: 100%;
-            height: 100%;
+            min-height: 100vh;
             opacity: 0;
         }
 
         .view.active {
             display: flex;
             flex-direction: column;
-            animation: fadeIn var(--transition-speed) ease-in-out forwards;
+            animation: fadeIn var(--transition-speed) ease forwards;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .header-bar {
+        /* =========================================
+           HOME DASHBOARD (Single-Screen 100vh)
+        ========================================= */
+        #view-home {
+            height: 100vh;
+            padding: 1.5rem 2.5rem;
+            justify-content: space-between;
+            gap: 1.25rem;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        /* Top Header Bar */
+        .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.85rem 1.4rem;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
             flex-shrink: 0;
         }
 
-        .header-left h1 {
-            font-size: 1.5rem;
+        .identity h1 {
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
             font-weight: 800;
             letter-spacing: -0.5px;
-            color: var(--text-main);
+            color: var(--text-light);
         }
 
-        .header-left p {
-            font-size: 0.88rem;
+        .identity h1 span {
+            color: var(--accent-hover);
+        }
+
+        .identity p {
+            font-size: 0.9rem;
             color: var(--text-muted);
             font-weight: 400;
         }
 
-        .header-tags {
+        .specialisation-pills {
             display: flex;
-            gap: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.6rem;
         }
 
-        .tag-pill {
-            background: rgba(200, 75, 19, 0.08);
-            border: 1px solid rgba(200, 75, 19, 0.25);
-            padding: 0.35rem 0.85rem;
-            border-radius: 20px;
+        .pill {
             font-size: 0.8rem;
             font-weight: 600;
-            color: #f1f5f9;
+            color: #e8b8a2;
+            background: rgba(200, 75, 19, 0.08);
+            border: 1px solid var(--accent-border);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
         }
 
-        .tag-pill::before {
+        .pill::before {
             content: '';
             width: 6px;
             height: 6px;
-            background-color: var(--accent-orange);
             border-radius: 50%;
+            background-color: var(--accent-hover);
         }
 
-        .dashboard-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
+        /* 4 Project Cards Grid */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 1.25rem;
+            flex: 1;
             min-height: 0;
         }
-
-        .games-grid {
-            flex: 3;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-            min-height: 0;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 2rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: all var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, rgba(200, 75, 19, 0.05) 0%, transparent 100%);
-            opacity: 0;
-            transition: opacity var(--transition-speed);
-        }
-
-        .card-header-badge {
-            align-self: flex-start;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #ffffff;
-            background: var(--accent-orange);
-            padding: 0.35rem 0.85rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(200, 75, 19, 0.25);
-        }
-
-        .card-body h2 {
-            font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
-        }
-
-        .card-body p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        .card-footer-action {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-top: 1rem;
-        }
-
-        .card-footer-action span:last-child {
-            color: var(--accent-orange-light);
-            font-size: 1.1rem;
-            transition: transform var(--transition-speed);
-        }
-
-        .card:hover {
-            border-color: var(--accent-orange);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(200, 75, 19, 0.18), 0 4px 12px rgba(0, 0, 0, 0.8);
-            background-color: #161821;
-        }
-
-        .card:hover .card-footer-action span {
-            transform: translateX(5px);
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .about-banner-card {
-            flex: 1;
-            min-height: 100px;
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.25rem 2rem;
-            cursor: pointer;
-            transition: all var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .about-banner-card:hover {
-            border-color: var(--accent-orange);
-            transform: translateY(-3px);
-            background-color: #161821;
-            box-shadow: 0 10px 25px rgba(200, 75, 19, 0.15);
-        }
-
-        .about-banner-info h2 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.2rem;
-        }
-
-        .about-banner-info p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-
-        .about-action-btn {
-            background: linear-gradient(135deg, #c84b13 0%, #e06024 100%);
-            color: #ffffff;
-            font-weight: 700;
-            padding: 0.75rem 1.6rem;
-            border-radius: 30px;
-            font-size: 0.88rem;
-            transition: all var(--transition-speed);
-            white-space: nowrap;
-            box-shadow: 0 4px 16px rgba(200, 75, 19, 0.3);
-        }
-
-        .about-banner-card:hover .about-action-btn {
-            transform: scale(1.03);
-            background: linear-gradient(135deg, #d8561d 0%, #e86c30 100%);
-            box-shadow: 0 6px 20px rgba(200, 75, 19, 0.45);
-        }
-
-        .expanded-view-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 0 4rem;
-        }
-
-        .view-navigation-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-            position: sticky;
-            top: 0;
-            background: rgba(11, 12, 14, 0.92);
-            backdrop-filter: blur(10px);
-            padding: 1rem 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--card-border);
-        }
-
-        .back-nav-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 0.6rem 1.4rem;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .back-nav-btn:hover {
-            border-color: var(--accent-orange);
-            color: var(--accent-orange-light);
-            background: #181b24;
-            transform: translateX(-3px);
-        }
-
-        .expanded-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 0.5rem;
-        }
-
-        .expanded-subtitle {
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            max-width: 900px;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .project-hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .project-hero-image-wrapper {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--card-border);
-            aspect-ratio: 16/9;
-            background-color: #14161f;
-        }
-
-        .project-hero-image-wrapper img {
+        .media-frame img,
+        .media-frame video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -359,53 +160,265 @@
             transition: transform 0.4s ease;
         }
 
-        .project-hero-image-wrapper:hover img {
-            transform: scale(1.04);
+        .media-frame:hover img {
+            transform: scale(1.03);
         }
 
-        .image-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
-            padding: 1.25rem 1rem 0.75rem;
-            color: var(--text-main);
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .mechanics-section-title {
-            font-size: 1.75rem;
-            font-weight: 800;
-            margin: 3rem 0 1.5rem;
-        }
-
-        .mechanics-grid {
+        .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            width: 100%;
+            margin: 1rem auto 2rem;
         }
 
-        .mechanic-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 1.75rem;
+        .card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--surface-bg);
+            cursor: pointer;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            justify-content: flex-end;
+            padding: 1.75rem;
+            transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
         }
 
-        .mechanic-card h3 {
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(200, 75, 19, 0.25);
+        }
+
+        /* Background Image Slideshow */
+        .card-bg-slideshow {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-color: #101014;
+        }
+
+        .card-bg-slideshow img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 1.1s ease-in-out, transform 4.5s ease-out;
+        }
+
+        .card-bg-slideshow img.active {
+            opacity: 0.55;
+            transform: scale(1);
+        }
+
+        .card:hover .card-bg-slideshow img.active {
+            opacity: 0.7;
+        }
+
+        /* Dark Scrim for Text Readability */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                to top,
+                rgba(11, 11, 14, 0.96) 0%,
+                rgba(11, 11, 14, 0.65) 45%,
+                rgba(11, 11, 14, 0.2) 100%
+            );
+            pointer-events: none;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f3c4ae;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            margin-bottom: 0.85rem;
+        }
+
+        .card h2 {
+            font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            margin-bottom: 0.4rem;
+            color: var(--text-light);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .card-cta {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-hover);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: gap 0.25s ease;
+        }
+
+        .card:hover .card-cta {
+            gap: 0.75rem;
+        }
+
+        /* Bottom About Me / Contact Banner */
+        .about-banner-card {
+            flex-shrink: 0;
+            width: 100%;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 1.25rem 2.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease, background-color var(--transition-speed) ease;
+        }
+
+        .about-banner-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            background-color: var(--surface-hover);
+        }
+
+        .about-left h2 {
             font-size: 1.25rem;
             font-weight: 700;
+            color: var(--text-light);
         }
 
-        .mechanic-card p {
+        .about-left p {
+            font-size: 0.9rem;
             color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
+        }
+
+        .about-right-hint {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent);
+            padding: 0.65rem 1.35rem;
+            border-radius: 999px;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .about-banner-card:hover .about-right-hint {
+            background: var(--accent-hover);
+        }
+
+        /* =========================================
+           EXPANDED DETAIL VIEWS
+        ========================================= */
+        .detail-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(11, 11, 14, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-light);
+            background: var(--surface-bg);
+            border: 1px solid var(--accent-border);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateX(-3px);
+        }
+
+        .expanded-card {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 3rem 2rem 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .expanded-title {
+            font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 1.25rem auto 2rem;
+            border-radius: 2px;
+        }
+
+        .expanded-content {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #d1d5db;
+            line-height: 1.8;
+        }
+
+        /* Contact Box Inside About Me */
+        .contact-inside-about {
+            margin: 3rem auto 0;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 900px;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-inside-about h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .contact-inside-about > p {
+            color: var(--text-muted);
+            font-size: 1rem;
         }
 
         .contact-grid {
@@ -416,415 +429,574 @@
         }
 
         .contact-info-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 1.5rem;
-            border-radius: 14px;
-            text-decoration: none;
-            color: inherit;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: all 0.25s ease;
+            background: var(--bg-color);
+            padding: 1.75rem 1rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            min-height: 115px;
         }
 
         .contact-info-card:hover {
-            border-color: var(--accent-orange);
             transform: translateY(-4px);
-            background: #161821;
-            box-shadow: 0 8px 20px rgba(200, 75, 19, 0.15);
-        }
-
-        .contact-info-card:hover h4 {
-            color: var(--accent-orange-light);
+            border-color: var(--accent);
+            background: rgba(200, 75, 19, 0.08);
         }
 
         .contact-info-card h4 {
-            font-size: 0.8rem;
-            color: var(--text-muted);
+            font-size: 0.78rem;
+            color: var(--accent-hover);
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 0.5rem;
         }
 
         .contact-info-card p {
-            font-size: 0.95rem;
+            font-size: clamp(0.75rem, 1.05vw, 0.92rem);
+            color: var(--text-light);
             font-weight: 600;
+            width: 100%;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Project Images & Mechanics */
+        .project-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            width: 100%;
+            margin: 2.5rem auto;
+        }
+
+        .media-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-bg);
+            aspect-ratio: 16/9;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .media-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .mechanics-section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 2.5rem;
+        }
+
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            margin: 1rem auto 2rem;
+            text-align: left;
+        }
+
+        .mechanic-card {
+            background-color: var(--surface-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: border-color 0.25s ease;
+        }
+
+        .mechanic-card:hover {
+            border-color: var(--accent-border);
+        }
+
+        .mechanic-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .mechanic-card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            line-height: 1.65;
         }
 
         /* Responsive Breakpoints */
-        @media (max-width: 960px) {
-            html, body {
-                height: auto;
-                overflow-y: auto;
+        @media (max-width: 1150px) {
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
             }
-            .app-container {
+        }
+
+        @media (max-width: 960px) {
+            #view-home {
                 height: auto;
                 min-height: 100vh;
-                padding: 1.25rem;
+                padding: 1.5rem;
             }
-            .header-bar {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.75rem;
-            }
-            .games-grid {
+            .cards-container {
                 grid-template-columns: 1fr;
+            }
+            .card {
+                min-height: 300px;
             }
             .about-banner-card {
                 flex-direction: column;
-                align-items: flex-start;
+                text-align: center;
                 gap: 1rem;
+                padding: 1.5rem;
             }
-            .project-hero-grid {
-                grid-template-columns: 1fr;
-            }
+            .project-hero-grid,
+            .mechanics-grid,
             .contact-grid {
                 grid-template-columns: 1fr;
+            }
+            .detail-topbar {
+                padding: 1rem 1.25rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="app-container">
+    <!-- VIEW: HOME DASHBOARD (Single Screen, Zero Scroll on Desktop) -->
+    <section id="view-home" class="view active">
+        <header class="top-bar">
+            <div class="identity">
+                <h1>Cheris Quessou</h1>
+                <p>BSc (Hons) Computer Games Design Graduate</p>
+            </div>
+            <div class="specialisation-pills">
+                <span class="pill">System Design</span>
+                <span class="pill">Level Design</span>
+                <span class="pill">Technical Design</span>
+            </div>
+        </header>
 
-        <!-- VIEW: Home (One-Page Single View Dashboard) -->
-        <div id="view-home" class="view active">
-            
-            <!-- Compact Header Bar -->
-            <header class="header-bar">
-                <div class="header-left">
-                    <h1>Cheris Quessou</h1>
-                    <p>BSc (Hons) Computer Games Design Graduate</p>
+        <main class="cards-container">
+            <!-- Game Card 1: Hollow Rooms -->
+            <div class="card" onclick="openView('view-game1')">
+                <div class="card-bg-slideshow">
+                    <img src="Pictures/HR/PosterMain.png" alt="Hollow Rooms" class="active">
+                    <img src="Pictures/HR/PosterMiddle.png" alt="Hollow Rooms Woods">
+                    <img src="Pictures/HR/PosterLeft.png" alt="Hollow Rooms Focus">
+                    <img src="Pictures/HR/HRLastPhoto.png" alt="Hollow Rooms Item">
+                    <img src="Pictures/HR/PosterRight.png" alt="Hollow Rooms Atmosphere">
                 </div>
-                <div class="header-tags">
-                    <span class="tag-pill">System Design</span>
-                    <span class="tag-pill">Level Design</span>
-                    <span class="tag-pill">Technical Design</span>
-                </div>
-            </header>
-
-            <!-- Dashboard Content Container -->
-            <div class="dashboard-content">
-                <!-- 3 Project Cards Side-by-Side -->
-                <div class="games-grid">
-                    
-                    <!-- Game Card 1 -->
-                    <div class="card" onclick="openView('view-game1')">
-                        <div class="card-header-badge">Unreal Engine 5</div>
-                        <div class="card-body">
-                            <h2>Hollow Rooms</h2>
-                            <p>Psychological Horror & Physical Puzzle Mechanics</p>
-                        </div>
-                        <div class="card-footer-action">
-                            <span>Explore Project</span>
-                            <span>→</span>
-                        </div>
-                    </div>
-
-                    <!-- Game Card 2 -->
-                    <div class="card" onclick="openView('view-game2')">
-                        <div class="card-header-badge">Production & EQS AI</div>
-                        <div class="card-body">
-                            <h2>Sea Survival S</h2>
-                            <p>Isometric Top-Down Extraction Shooter</p>
-                        </div>
-                        <div class="card-footer-action">
-                            <span>Explore Project</span>
-                            <span>→</span>
-                        </div>
-                    </div>
-
-                    <!-- Game Card 3 -->
-                    <div class="card" onclick="openView('view-game3')">
-                        <div class="card-header-badge">OOP & Blueprint Architecture</div>
-                        <div class="card-body">
-                            <h2>Sky Islands</h2>
-                            <p>Parkour-Based Puzzle Platformer</p>
-                        </div>
-                        <div class="card-footer-action">
-                            <span>Explore Project</span>
-                            <span>→</span>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Bottom Banner: About Me & Contact -->
-                <div class="about-banner-card" onclick="openView('view-about')">
-                    <div class="about-banner-info">
-                        <h2>About Me & Contact Details</h2>
-                        <p>Background, gameplay programming journey, skills, and direct contact options.</p>
-                    </div>
-                    <div class="about-action-btn">
-                        View Profile & Contact →
-                    </div>
+                <div class="card-content">
+                    <span class="card-badge">Unreal Engine</span>
+                    <h2>Hollow Rooms</h2>
+                    <p>Psychological Horror</p>
+                    <span class="card-cta">Explore Project →</span>
                 </div>
             </div>
 
-        </div>
-
-        <div id="view-about" class="view">
-            <div class="expanded-view-container">
-                <div class="view-navigation-bar">
-                    <button class="back-nav-btn" onclick="openView('view-home')">← Back to Dashboard</button>
-                    <span style="font-size:0.9rem; color:var(--text-muted);">Developer Profile</span>
+            <!-- Game Card 2: Sea Survival S -->
+            <div class="card" onclick="openView('view-game2')">
+                <div class="card-bg-slideshow">
+                    <img src="Pictures/SSS/SSSPhoto1.png" alt="Sea Survival S" class="active">
+                    <img src="Pictures/SSS/SSSPhoto2.png" alt="Sea Survival S Combat">
+                    <img src="Pictures/SSS/SSSPhoto3.png" alt="Sea Survival S Objectives">
+                    <img src="Pictures/SSS/SSSPhoto4.png" alt="Sea Survival S Horde">
+                    <img src="Pictures/SSS/SSSPhoto5.png" alt="Sea Survival S Layout">
                 </div>
+                <div class="card-content">
+                    <span class="card-badge">UE5 • Producer</span>
+                    <h2>Sea Survival S</h2>
+                    <p>Isometric Extraction Shooter</p>
+                    <span class="card-cta">Explore Project →</span>
+                </div>
+            </div>
 
-                <h2 class="expanded-title">About Me</h2>
-                <p class="expanded-subtitle">
+            <!-- Game Card 3: Sky Islands -->
+            <div class="card" onclick="openView('view-game3')">
+                <div class="card-bg-slideshow">
+                    <img src="Pictures/Sky/SkyPhoto1.png" alt="Sky Islands" class="active">
+                    <img src="Pictures/Sky/SkyPhoto2.png" alt="Sky Islands Tutorial">
+                    <img src="Pictures/Sky/SkyPhoto3.png" alt="Sky Islands Hazards">
+                    <img src="Pictures/Sky/SkyPhoto4.png" alt="Sky Islands Triggers">
+                    <img src="Pictures/Sky/SkyPhoto5.png" alt="Sky Islands AI Patrol">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">UE5 • OOP & AI</span>
+                    <h2>Sky Islands</h2>
+                    <p>Parkour-Based Puzzle Platformer</p>
+                    <span class="card-cta">Explore Project →</span>
+                </div>
+            </div>
+
+            <!-- Project Card 4: Custom Persona Style Menu -->
+            <div class="card" onclick="openView('view-game4')">
+                <div class="card-bg-slideshow">
+                    <img src="Pictures/UI/UIPhoto1.png" alt="Custom Persona Style Menu" class="active">
+                    <img src="Pictures/UI/UIPhoto2.png" alt="Persona Style UI Transitions">
+                    <img src="Pictures/UI/UIPhoto3.png" alt="Sun-Based Thematics">
+                    <img src="Pictures/UI/UIPhoto4.png" alt="Inventory System">
+                    <img src="Pictures/UI/UIPhoto5.png" alt="Widget Editor Layout">
+                </div>
+                <div class="card-content">
+                    <span class="card-badge">UE5 • UI/UX</span>
+                    <h2>Custom Persona Style Menu</h2>
+                    <p>UI Transitions & Inventory System</p>
+                    <span class="card-cta">Explore Project →</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom About Me & Contact Banner -->
+        <div class="about-banner-card" onclick="openView('view-about')">
+            <div class="about-left">
+                <h2>About Me & Contact</h2>
+                <p>My background, Unreal Engine Blueprint skills, and how to get in touch.</p>
+            </div>
+            <div class="about-right-hint">View Bio & Contact →</div>
+        </div>
+    </section>
+
+    <!-- VIEW: ABOUT ME & CONTACT -->
+    <section id="view-about" class="view">
+        <div class="detail-topbar">
+            <button class="back-btn" onclick="openView('view-home')">← Back to Dashboard</button>
+            <span class="pill">About & Contact</span>
+        </div>
+        <div class="expanded-card">
+            <h2 class="expanded-title">About Me</h2>
+            <div class="divider"></div>
+            <div class="expanded-content">
+                <p style="text-align: center;">
                     I am a BSc (Hons) Computer Games Design graduate at the University of Staffordshire London with broad knowledge of the full game production pipeline with a strong focus on gameplay systems design. I specialise in Blueprint scripting for interactive mechanics and animation systems, with experience prototyping and implementing gameplay elements into Unreal Engine. I am skilled in level design, system design, iteration, and cross-disciplinary collaboration to bring gameplay ideas to life. I am seeking a role in gameplay or technical design to further develop my systems design expertise within a creative studio environment.
                 </p>
 
-                <!-- Integrated Contact Cards -->
-                <h3 class="mechanics-section-title">Get In Touch</h3>
-                <div class="contact-grid">
-                    <a href="mailto:quessoucheris144@gmail.com" class="contact-info-card">
-                        <h4>Email</h4>
-                        <p>quessoucheris144@gmail.com</p>
-                    </a>
-                    
-                    <a href="https://www.linkedin.com/in/cheris-quessou-3065aa287" target="_blank" class="contact-info-card">
-                        <h4>LinkedIn</h4>
-                        <p>LinkedIn Profile</p>
-                    </a>
-                    
-                    <a href="https://github.com/Cheris-Quessou" target="_blank" class="contact-info-card">
-                        <h4>GitHub</h4>
-                        <p>GitHub Profile</p>
-                    </a>
+                <div class="contact-inside-about">
+                    <h3>Contact Details</h3>
+                    <p>Feel free to reach out for work opportunities or collaborations!</p>
+                    <div class="contact-grid">
+                        <a href="mailto:quessoucheris144@gmail.com" class="contact-info-card">
+                            <h4>Email</h4>
+                            <p>quessoucheris144@gmail.com</p>
+                        </a>
+                        <a href="https://www.linkedin.com/in/cheris-quessou-3065aa287" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+                            <h4>LinkedIn</h4>
+                            <p>LinkedIn Profile</p>
+                        </a>
+                        <a href="https://github.com/Cheris-Quessou" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+                            <h4>GitHub</h4>
+                            <p>GitHub Profile</p>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div id="view-game1" class="view">
-            <div class="expanded-view-container">
-                <div class="view-navigation-bar">
-                    <button class="back-nav-btn" onclick="openView('view-home')">← Back to Dashboard</button>
-                    <span style="font-size:0.9rem; color:var(--text-muted);">Hollow Rooms Showcase</span>
-                </div>
-
-                <h2 class="expanded-title">Hollow Rooms</h2>
-                <p class="expanded-subtitle">
-                    In <strong>Hollow Rooms</strong>, the player enters a creepy old house, solving intricate puzzles to progress toward the attic and reclaim a lost treasure. Designed as a technical demonstration showing how thoughtful animation and dynamic camera transitions heighten player engagement and atmospheric immersion.
+    <!-- VIEW: GAME 1 (Hollow Rooms) -->
+    <section id="view-game1" class="view">
+        <div class="detail-topbar">
+            <button class="back-btn" onclick="openView('view-home')">← Back to Dashboard</button>
+            <span class="pill">Hollow Rooms</span>
+        </div>
+        <div class="expanded-card">
+            <h2 class="expanded-title">Hollow Rooms</h2>
+            <div class="divider"></div>
+            <div class="expanded-content">
+                <p>
+                    In <strong>Hollow Rooms</strong>, the player enters a creepy old house, solving intricate puzzles to progress toward the attic and reclaim a lost treasure. Rather than relying on simple scares, this project is designed as a technical demonstration showing how thoughtful animation and dynamic camera transitions can dramatically heighten player engagement and atmospheric immersion.
                 </p>
+            </div>
 
-                <!-- Project Image Pair 1 -->
-                <div class="project-hero-grid">
-                    <div class="project-hero-image-wrapper">
-                        <img src="Pictures/HR/PosterMain.png" alt="Entering the Old House">
-                        <div class="image-caption">Entering the Old House</div>
-                    </div>
-                    <div class="project-hero-image-wrapper">
-                        <img src="Pictures/HR/PosterMiddle.png" alt="Through the Dark Woods">
-                        <div class="image-caption">Through the Dark Woods</div>
+            <div class="project-hero-grid">
+                <div class="media-frame">
+                    <img src="Pictures/HR/PosterMain.png" alt="Entering the Old House">
+                </div>
+                <div class="media-frame">
+                    <img src="Pictures/HR/PosterMiddle.png" alt="Through the Dark Woods">
+                </div>
+            </div>
+
+            <h2 class="mechanics-section-title">Core Mechanical Design</h2>
+            <div class="divider"></div>
+
+            <div class="mechanics-grid">
+                <div class="mechanic-card">
+                    <h3>Seamless Camera Transitions</h3>
+                    <p>
+                        To maintain continuous atmospheric immersion, transitions between exploration and physical puzzle-solving are entirely fluid. The camera interpolates gracefully to frame the interactive elements, bridging the player's spatial perspective directly with target focus locks.
+                    </p>
+                    <div class="media-frame">
+                        <img src="Pictures/HR/PosterLeft.png" alt="Seamless Camera Transition Focus">
                     </div>
                 </div>
 
-                <!-- Mechanics breakdown -->
-                <h3 class="mechanics-section-title">Core Mechanical Design</h3>
-                <div class="mechanics-grid">
-                    <div class="mechanic-card">
-                        <h3>Seamless Camera Transitions</h3>
-                        <p>
-                            To maintain continuous atmospheric immersion, transitions between exploration and physical puzzle-solving are entirely fluid. The camera interpolates gracefully to frame interactive elements, bridging spatial perspective directly with target focus locks.
-                        </p>
-                        <div class="project-hero-image-wrapper" style="aspect-ratio:16/9; margin-top:0.5rem;">
-                            <img src="Pictures/HR/PosterLeft.png" alt="Camera Focus Lock">
-                            <div class="image-caption">Focus Lock Transition</div>
-                        </div>
-                    </div>
-
-                    <div class="mechanic-card">
-                        <h3>Item Interaction System</h3>
-                        <p>
-                            Interaction triggers physical spatial focus where inspectable items hover cleanly in focus depth. Built with detailed item feedback, players can observe physical keys, tools, and visual anomalies up close.
-                        </p>
-                        <div class="project-hero-image-wrapper" style="aspect-ratio:16/9; margin-top:0.5rem;">
-                            <img src="Pictures/HR/HRLastPhoto.png" alt="3D Item Inspection">
-                            <div class="image-caption">3D Item Inspection</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-hero-grid" style="grid-template-columns: 1fr; margin-top: 1.5rem;">
-                    <div class="project-hero-image-wrapper" style="aspect-ratio: 21/9;">
-                        <img src="Pictures/HR/PosterRight.png" alt="Atmospheric Environment">
-                        <div class="image-caption">Atmospheric Environment & Volumetric Fog</div>
+                <div class="mechanic-card">
+                    <h3>Item Interaction System</h3>
+                    <p>
+                        Interaction triggers physical spatial focus where inspectable items hover cleanly in focus depth. Built with detailed item feedback, players can observe physical keys, tools, and visual anomalies up close while maintaining real-time contextual inputs.
+                    </p>
+                    <div class="media-frame">
+                        <img src="Pictures/HR/HRLastPhoto.png" alt="3D Item Interaction System">
                     </div>
                 </div>
             </div>
+
+            <div class="media-frame" style="width: 100%; aspect-ratio: 21/9; margin-top: 1rem;">
+                <img src="Pictures/HR/PosterRight.png" alt="Atmospheric Design & Fog Visuals">
+            </div>
         </div>
+    </section>
 
-        <div id="view-game2" class="view">
-            <div class="expanded-view-container">
-                <div class="view-navigation-bar">
-                    <button class="back-nav-btn" onclick="openView('view-home')">← Back to Dashboard</button>
-                    <span style="font-size:0.9rem; color:var(--text-muted);">Sea Survival S Showcase</span>
-                </div>
-
-                <h2 class="expanded-title">Sea Survival S</h2>
-                <p class="expanded-subtitle">
-                    <strong>Sea Survival S</strong> is an isometric top-down extraction shooter where players are deployed into hostile ocean environments. Players must explore, search out, and complete three primary objectives to secure safe extraction before being overrun by an endless, mutating horde.
+    <!-- VIEW: GAME 2 (Sea Survival S) -->
+    <section id="view-game2" class="view">
+        <div class="detail-topbar">
+            <button class="back-btn" onclick="openView('view-home')">← Back to Dashboard</button>
+            <span class="pill">Sea Survival S</span>
+        </div>
+        <div class="expanded-card">
+            <h2 class="expanded-title">Sea Survival S</h2>
+            <div class="divider"></div>
+            <div class="expanded-content">
+                <p>
+                    <strong>Sea Survival S</strong> is an isometric top-down extraction shooter where players are deployed into hostile ocean environments. Players must explore, search out, and complete three primary objectives to secure safe extraction before being overrun by an endless, mutating horde of ocean predators.
                 </p>
+            </div>
 
-                <div class="project-hero-grid">
-                    <div class="project-hero-image-wrapper">
-                        <img src="Pictures/SSS/SSSPhoto1.png" alt="Sea Survival S Splash Art">
-                        <div class="image-caption">Game Splash & Promotional Art</div>
-                    </div>
-                    <div class="project-hero-image-wrapper">
-                        <img src="Pictures/SSS/SSSPhoto2.png" alt="Isometric Combat Overview">
-                        <div class="image-caption">Top-Down Isometric Combat</div>
+            <div class="project-hero-grid">
+                <div class="media-frame">
+                    <img src="Pictures/SSS/SSSPhoto1.png" alt="Sea Survival S Splash Art">
+                </div>
+                <div class="media-frame">
+                    <img src="Pictures/SSS/SSSPhoto2.png" alt="Gameplay Combat Overview">
+                </div>
+            </div>
+
+            <h2 class="mechanics-section-title">Production & Key Implementations</h2>
+            <div class="divider"></div>
+
+            <div class="mechanics-grid">
+                <div class="mechanic-card">
+                    <h3>Team Production Leadership</h3>
+                    <p>
+                        Fulfilling the role of <strong>Producer</strong> on a 13-member collaborative team, I served as the central node for development scheduling and communication synchronization. I ensured each specialist was aligned on daily milestones and actively assisted cross-functional workflows between tech, design, and art departments.
+                    </p>
+                </div>
+
+                <div class="mechanic-card">
+                    <h3>Linear Mathematical Aiming Rework</h3>
+                    <p>
+                        Engineered a precise aiming calculation system to map top-down 2D mouse cursor coordinates directly into 3D gameplay trajectories. Using line-plane intersection projections, the projectile system feeds accurately into crosshair positions regardless of camera pitch changes.
+                    </p>
+                </div>
+
+                <div class="mechanic-card">
+                    <h3>OOP-Based Extraction System</h3>
+                    <p>
+                        Authored a clean, extensible, object-oriented framework to manage interactive objective milestones (planting charges, pushing carts, and capturing control towers). All objective actors inherit from structured base parents, reporting progress callbacks to a centralized UI manager.
+                    </p>
+                    <div class="media-frame">
+                        <img src="Pictures/SSS/SSSPhoto3.png" alt="Interactive Objectives Demo">
                     </div>
                 </div>
 
-                <h3 class="mechanics-section-title">Production & Key Implementations</h3>
-                <div class="mechanics-grid">
-                    <div class="mechanic-card">
-                        <h3>Team Production Leadership</h3>
-                        <p>
-                            Fulfilling the role of <strong>Producer</strong> on a 13-member collaborative team, I served as the central node for development scheduling and communication synchronization, ensuring specialists met daily milestones.
-                        </p>
-                    </div>
-
-                    <div class="mechanic-card">
-                        <h3>3D Aiming Line-Plane Intersection</h3>
-                        <p>
-                            Engineered an aiming system mapping top-down 2D cursor coordinates into 3D gameplay trajectories. Using line-plane intersection projections, projectiles feed perfectly into crosshair positions.
-                        </p>
-                    </div>
-
-                    <div class="mechanic-card">
-                        <h3>OOP Extraction Objective Framework</h3>
-                        <p>
-                            Authored an extensible object-oriented framework to manage interactive objective milestones (planting charges, pushing carts, capturing towers) cleanly reporting callbacks to a central UI manager.
-                        </p>
-                        <div class="project-hero-image-wrapper" style="aspect-ratio:16/9;">
-                            <img src="Pictures/SSS/SSSPhoto3.png" alt="Interactive Objectives">
-                            <div class="image-caption">Interactive Objectives System</div>
-                        </div>
-                    </div>
-
-                    <div class="mechanic-card">
-                        <h3>UE5 EQS Advanced AI Framework</h3>
-                        <p>
-                            Integrated Unreal Engine 5's Environment Query System to drive predatory behaviors. AI agents poll spatial pathpoints dynamically to surround the player and organize adaptive tactical maneuvers.
-                        </p>
-                        <div class="project-hero-image-wrapper" style="aspect-ratio:16/9;">
-                            <img src="Pictures/SSS/SSSPhoto4.png" alt="EQS Pathing AI">
-                            <div class="image-caption">Mutating Hunter AI Pathing</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-hero-grid" style="grid-template-columns: 1fr; margin-top: 1.5rem;">
-                    <div class="project-hero-image-wrapper" style="aspect-ratio: 21/9;">
-                        <img src="Pictures/SSS/SSSPhoto5.png" alt="Environmental Layout">
-                        <div class="image-caption">Environmental Navigation & Tactical Level Layout</div>
+                <div class="mechanic-card">
+                    <h3>Environment Query System (EQS) Enemy AI</h3>
+                    <p>
+                        Integrated Unreal Engine 5's Environment Query System to drive predatory behaviors. AI agents poll spatial pathpoints dynamically, querying optimal paths to surround the player, avoid obstacles, and organize adaptive tactical maneuvers.
+                    </p>
+                    <div class="media-frame">
+                        <img src="Pictures/SSS/SSSPhoto4.png" alt="EQS Driven Combat Pack">
                     </div>
                 </div>
             </div>
+
+            <div class="media-frame" style="width: 100%; aspect-ratio: 21/9; margin-top: 1rem;">
+                <img src="Pictures/SSS/SSSPhoto5.png" alt="Tactical Extraction Level Design">
+            </div>
         </div>
+    </section>
 
-        <div id="view-game3" class="view">
-            <div class="expanded-view-container">
-                <div class="view-navigation-bar">
-                    <button class="back-nav-btn" onclick="openView('view-home')">← Back to Dashboard</button>
-                    <span style="font-size:0.9rem; color:var(--text-muted);">Sky Islands Showcase</span>
-                </div>
-
-                <h2 class="expanded-title">Sky Islands</h2>
-                <p class="expanded-subtitle">
-                    <strong>Sky Islands</strong> is a beautifully structured platformer where players traverse suspended landmasses, solve platform-based challenges, collect coins, and outmaneuver hunting ghost enemies. Built to demonstrate architecture-level mastery of clean Object-Oriented Programming (OOP) architectures in UE5.
+    <!-- VIEW: GAME 3 (Sky Islands) -->
+    <section id="view-game3" class="view">
+        <div class="detail-topbar">
+            <button class="back-btn" onclick="openView('view-home')">← Back to Dashboard</button>
+            <span class="pill">Sky Islands</span>
+        </div>
+        <div class="expanded-card">
+            <h2 class="expanded-title">Sky Islands</h2>
+            <div class="divider"></div>
+            <div class="expanded-content">
+                <p>
+                    <strong>Sky Islands</strong> is a parkour-based puzzle platformer where players traverse suspended landmasses, solve platform-based challenges, collect coins, and outmaneuver hunting ghost enemies. Developed to demonstrate clean, performant Object-Oriented Programming (OOP) architectures and scalable gameplay frameworks within Unreal Engine 5.
                 </p>
+            </div>
 
-                <div class="project-hero-grid">
-                    <div class="project-hero-image-wrapper">
-                        <img src="Pictures/Sky/SkyPhoto1.png" alt="Sky Islands Start Menu UI">
-                        <div class="image-caption">Start Menu Interface</div>
-                    </div>
-                    <div class="project-hero-image-wrapper">
-                        <img src="Pictures/Sky/SkyPhoto2.png" alt="Tutorial Start Platforming">
-                        <div class="image-caption">Tutorial Navigation Platforming Intro</div>
+            <div class="project-hero-grid">
+                <div class="media-frame">
+                    <img src="Pictures/Sky/SkyPhoto1.png" alt="Sky Islands Start Menu UI">
+                </div>
+                <div class="media-frame">
+                    <img src="Pictures/Sky/SkyPhoto2.png" alt="Sky Islands Tutorial Area">
+                </div>
+            </div>
+
+            <h2 class="mechanics-section-title">Framework Architecture & AI Design</h2>
+            <div class="divider"></div>
+
+            <div class="mechanics-grid">
+                <div class="mechanic-card">
+                    <h3>Clean Object-Oriented Blueprints</h3>
+                    <p>
+                        Hazards and map interactives leverage custom parent-child Blueprint actor inheritance. Variables such as speed, damage, and projectile patterns are exposed on abstract base classes so custom variants like synchronized trap cannons can be configured instantly.
+                    </p>
+                    <div class="media-frame">
+                        <img src="Pictures/Sky/SkyPhoto3.png" alt="Moving Hazards & Cannons">
                     </div>
                 </div>
 
-                <h3 class="mechanics-section-title">Framework Architecture & AI Design</h3>
-                <div class="mechanics-grid">
-                    <div class="mechanic-card">
-                        <h3>Clean Object-Oriented Blueprints</h3>
-                        <p>
-                            Hazards and map interactives leverage custom parent-child Blueprint actor inheritance. Variables such as speed, damage, and projectile patterns are exposed on abstract base classes for rapid iteration.
-                        </p>
-                        <div class="project-hero-image-wrapper" style="aspect-ratio:16/9;">
-                            <img src="Pictures/Sky/SkyPhoto3.png" alt="Inherited Hazards">
-                            <div class="image-caption">Moving Hazards & Trap Cannons</div>
-                        </div>
+                <div class="mechanic-card">
+                    <h3>Blueprint Interaction Interfaces</h3>
+                    <p>
+                        All player interactions—activating ancient switches, unlocking portal gateways, and collecting floating currencies—are driven by decoupled Blueprint Interfaces. This isolates player controller logic from world objects and prevents circular dependencies.
+                    </p>
+                    <div class="media-frame">
+                        <img src="Pictures/Sky/SkyPhoto4.png" alt="Blueprint Interface Triggers">
                     </div>
+                </div>
 
-                    <div class="mechanic-card">
-                        <h3>Blueprint Interaction Interfaces</h3>
-                        <p>
-                            Player interactions (activating switches, unlocking portal gateways, collecting items) are driven entirely by decoupled Blueprint Interfaces to isolate player logic and prevent circular references.
-                        </p>
-                        <div class="project-hero-image-wrapper" style="aspect-ratio:16/9;">
-                            <img src="Pictures/Sky/SkyPhoto4.png" alt="Blueprint Interface Triggers">
-                            <div class="image-caption">Interactive Trigger Switch & Gate Logic</div>
-                        </div>
-                    </div>
-
-                    <div class="mechanic-card" style="grid-column: 1 / -1;">
-                        <h3>UE5 Behavior Tree & Blackboard AI</h3>
-                        <p>
-                            Ghost enemies are driven by adaptive navigation built with Unreal Engine 5's Blackboard and Behavior Tree suites. Path nodes track dynamically, allowing enemies to shift smoothly between ambient area patrolling and chasing parameters.
-                        </p>
-                        <div class="project-hero-image-wrapper" style="aspect-ratio: 21/9;">
-                            <img src="Pictures/Sky/SkyPhoto5.png" alt="UE5 Blackboard AI Patrol">
-                            <div class="image-caption">Visualizing Active AI Chase & Behavior States</div>
-                        </div>
+                <div class="mechanic-card" style="grid-column: 1 / -1;">
+                    <h3>UE5 Behavior Tree & Blackboard AI</h3>
+                    <p>
+                        The haunting ghost enemies are driven by an adaptive navigation system built using Unreal Engine 5's Blackboard and Behavior Tree suites. Path nodes are tracked dynamically on the blackboard, shifting smoothly between patrolling and chasing when the player enters detection spheres.
+                    </p>
+                    <div class="media-frame" style="aspect-ratio: 21/9;">
+                        <img src="Pictures/Sky/SkyPhoto5.png" alt="UE5 Blackboard AI Patrol System">
                     </div>
                 </div>
             </div>
         </div>
+    </section>
 
-    </div>
+    <!-- VIEW: PROJECT 4 (Custom Persona Style Menu) -->
+    <section id="view-game4" class="view">
+        <div class="detail-topbar">
+            <button class="back-btn" onclick="openView('view-home')">← Back to Dashboard</button>
+            <span class="pill">Custom Persona Style Menu</span>
+        </div>
+        <div class="expanded-card">
+            <h2 class="expanded-title">Custom Persona Style Menu</h2>
+            <div class="divider"></div>
+            <div class="expanded-content">
+                <p>
+                    A stylized, high-impact <strong>Persona-inspired UI/UX</strong> menu project built using the <strong>Unreal Engine 5 Widget Editor</strong>. Designed with unique <strong>sun-based thematics</strong>, this project pairs bold, dynamic UI transitions with smooth Blueprint-driven camera movements and a fully functional, sortable inventory system.
+                </p>
+            </div>
+
+            <div class="mechanics-grid">
+                <div class="mechanic-card">
+                    <h3>Persona-Style UI/UX & Sun Thematics</h3>
+                    <p>
+                        Led with expressive, stylized menus built in the UE5 Widget Editor. Features snappy UI transitions, angled typography, and a cohesive sun-based thematic palette to give every menu state a distinct visual identity.
+                    </p>
+                </div>
+
+                <div class="mechanic-card">
+                    <h3>Blueprint Camera Transitions</h3>
+                    <p>
+                        Menu navigation is seamlessly linked to dynamic camera transitions controlled via Blueprints, smoothly reframing the 3D scene as the player switches between menu tabs and sub-screens.
+                    </p>
+                </div>
+
+                <div class="mechanic-card" style="grid-column: 1 / -1;">
+                    <h3>Fully Working Sortable Inventory System</h3>
+                    <p>
+                        Includes a complete, functional inventory system integrated directly into the UI. Players can browse their collected items and dynamically sort through them using clean, responsive Blueprint logic.
+                    </p>
+                </div>
+            </div>
+
+            <h2 class="mechanics-section-title">UI Transition Showcase</h2>
+            <div class="divider"></div>
+            <div class="media-frame" style="width: 100%; aspect-ratio: 16/9;">
+                <video controls playsinline preload="metadata" poster="Pictures/UI/UIPhoto1.png">
+                    <source src="Videos/UITransition.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <h2 class="mechanics-section-title">Gallery</h2>
+            <div class="divider"></div>
+            <div class="gallery-grid">
+                <div class="media-frame">
+                    <img src="Pictures/UI/UIPhoto1.png" alt="Custom Persona Style Menu - Screenshot 1">
+                </div>
+                <div class="media-frame">
+                    <img src="Pictures/UI/UIPhoto2.png" alt="Custom Persona Style Menu - Screenshot 2">
+                </div>
+                <div class="media-frame">
+                    <img src="Pictures/UI/UIPhoto3.png" alt="Custom Persona Style Menu - Screenshot 3">
+                </div>
+                <div class="media-frame">
+                    <img src="Pictures/UI/UIPhoto4.png" alt="Custom Persona Style Menu - Screenshot 4">
+                </div>
+                <div class="media-frame">
+                    <img src="Pictures/UI/UIPhoto5.png" alt="Custom Persona Style Menu - Screenshot 5">
+                </div>
+            </div>
+        </div>
+    </section>
 
     <script>
+        // Switch active view and scroll cleanly to the top
         function openView(viewId) {
             const views = document.querySelectorAll('.view');
-            
-            views.forEach(view => {
-                view.classList.remove('active');
-            });
+            views.forEach(view => view.classList.remove('active'));
 
             const targetView = document.getElementById(viewId);
             if (targetView) {
                 targetView.classList.add('active');
-                
-                if (viewId === 'view-home') {
-                    if (window.innerWidth > 960) {
-                        document.body.style.overflow = 'hidden';
-                    } else {
-                        document.body.style.overflow = 'auto';
-                    }
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                    document.body.style.overflow = 'auto';
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
-        window.addEventListener('resize', () => {
-            const activeView = document.querySelector('.view.active');
-            if (activeView && activeView.id === 'view-home' && window.innerWidth > 960) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = 'auto';
-            }
+        // Initialize looping image slideshows in a slow sequential wave pattern (Card 1 -> 2 -> 3)
+        window.addEventListener('DOMContentLoaded', () => {
+            const slideshows = Array.from(document.querySelectorAll('.card-bg-slideshow'));
+            const cardData = slideshows.map(slideshow => ({
+                images: slideshow.querySelectorAll('img'),
+                currentIndex: 0
+            })).filter(item => item.images.length > 1);
+
+            if (cardData.length === 0) return;
+
+            let activeCardTurn = 0;
+            const stepDelay = 1500; // 1.5s between cards (4.5s per individual card)
+
+            setInterval(() => {
+                const card = cardData[activeCardTurn];
+                card.images[card.currentIndex].classList.remove('active');
+                card.currentIndex = (card.currentIndex + 1) % card.images.length;
+                card.images[card.currentIndex].classList.add('active');
+
+                // Advance to next card in order (0 -> 1 -> 2 -> 0...)
+                activeCardTurn = (activeCardTurn + 1) % cardData.length;
+            }, stepDelay);
         });
     </script>
 </body>
